@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Historial completo de eventos">
+  <title>Aegis Vision — Eventos</title>
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+
+  <div class="shell" id="shell"></div>
+
+  <div class="page-content" style="display:contents">
+
+    <div class="page-header">
+      <div>
+        <h1>Eventos</h1>
+        <p>Registro detallado de todas las detecciones y alertas del sistema.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-dark" id="btnExport">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Exportar</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">Filtros de Búsqueda</span></div>
+      <div class="filters-body">
+        <div class="filter-group">
+          <label class="filter-label" for="filterType">Tipo de Evento</label>
+          <select class="filter-select" id="filterType">
+            <option value="all">Todos</option>
+            <option value="person">Persona Detectada</option>
+            <option value="motion">Movimiento</option>
+            <option value="false">Falso Positivo</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filterDate">Fecha</label>
+          <input type="date" class="filter-input" id="filterDate">
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filterStartTime">Hora Inicio</label>
+          <input type="time" class="filter-input" id="filterStartTime">
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filterEndTime">Hora Fin</label>
+          <input type="time" class="filter-input" id="filterEndTime">
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="filterText">Texto</label>
+          <input type="text" class="filter-input" id="filterText" placeholder="persona, pasillo…">
+        </div>
+        <button class="btn btn-primary" id="btnFilter">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          <span>Filtrar</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Registro de Eventos</span>
+        <span class="badge" id="eventCount">—</span>
+      </div>
+      <div class="table-body">
+        <table class="events-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Fecha</th><th>Hora</th><th>Tipo</th>
+              <th>Confianza</th><th>Estado</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="eventsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="shell.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="eventos.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monitor en vivo del pasillo de acceso">
+  <title>Aegis Vision — Dashboard</title>
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+
+  <!-- Shell: sidebar + topbar inyectados por shell.js -->
+  <div class="shell" id="shell"></div>
+
+  <!-- Contenido de la página (shell.js lo mueve al layout) -->
+  <div class="page-content" style="display:contents">
+
+    <!-- Tarjetas de estado -->
+    <div class="stats-grid">
+
+      <div class="card stat-card">
+        <div class="stat-label">
+          <span>Estado del Sistema</span>
+          <span class="stat-badge" id="systemStatusBadge">Standby</span>
+        </div>
+        <div class="status-area">
+          <div class="status-ring" id="statusRing">
+            <span class="status-percent" id="statusPercent">0%</span>
+          </div>
+          <div class="status-info">
+            <span class="status-label" id="statusLabel">Sistema Inactivo</span>
+            <span class="status-sublabel" id="statusSublabel">Inicia el monitor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-label">
+          <span>Rendimiento</span>
+          <span class="badge" id="metricLatency">0 ms</span>
+        </div>
+        <div class="stat-body">
+          <div class="stat-row"><span class="stat-number" id="metricFps">0 FPS</span></div>
+          <span class="stat-subtext">Inferencia en tiempo real</span>
+        </div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-label">
+          <span>Movimiento</span>
+          <span class="stat-tag" id="systemStateTag">Despejado</span>
+        </div>
+        <div class="stat-body">
+          <div class="stat-row"><span class="stat-number" id="pixelDiffPercent">0.0%</span></div>
+          <div class="stat-bar"><div class="stat-bar-fill" id="pixelDiffBar"></div></div>
+        </div>
+      </div>
+
+      <div class="card stat-card">
+        <div class="stat-label">
+          <span>Inteligencia Artificial</span>
+          <span class="stat-badge" id="iaModeBadge">Cargando</span>
+        </div>
+        <div class="stat-body">
+          <div class="stat-row">
+            <span class="stat-number" id="iaPrecision">—</span>
+            <span class="badge" id="iaSamples">0 / 0</span>
+          </div>
+          <span class="stat-subtext">Precisión del modelo · muestras persona / fondo</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Video en vivo -->
+    <div class="card">
+      <div class="video-header">
+        <span class="video-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Video en Vivo
+        </span>
+        <span class="spacer"></span>
+        <span class="badge" id="modeBadge">SIN MODO</span>
+        <span class="badge alert" id="liveBadge" style="display:none">LIVE</span>
+      </div>
+
+      <div class="video-container" id="videoContainer">
+        <video id="webcamVideo" autoplay playsinline muted></video>
+        <canvas id="displayCanvas"></canvas>
+        <img id="liveFeed" class="live-feed" alt="Directo del motor" style="display:none">
+        <div class="video-overlay" id="videoOverlay">
+          <div class="video-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <p>Cámara desconectada</p>
+          </div>
+        </div>
+        <div class="video-alert" id="videoAlert">
+          <span class="alert-dot"></span>
+          <span>PERSONA DETECTADA</span>
+        </div>
+      </div>
+
+      <div class="video-controls">
+        <button class="btn btn-primary" id="btnStartCamera">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Iniciar Monitor</span>
+        </button>
+        <div class="slider-wrap">
+          <span>Sensibilidad</span>
+          <input type="range" id="sensitivitySlider" min="5" max="80" value="28">
+          <span class="slider-value" id="sensitivityValue">28</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registro + Proyector -->
+    <div class="bottom-grid">
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Registro de Eventos</span>
+          <button class="btn-text" id="btnClearHistory">Limpiar</button>
+        </div>
+        <div class="log-list" id="activityList">
+          <div class="log-empty">Sin actividad reciente</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Proyector</span>
+          <span class="badge" id="projectorStatus">OFF</span>
+        </div>
+        <div class="projector-body">
+          <div class="projector-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="projector-info">
+            <span class="projector-label">Estado</span>
+            <span class="projector-value" id="projectorState">En espera</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" id="btnTestProjector">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Probar Proyector</span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="shell.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

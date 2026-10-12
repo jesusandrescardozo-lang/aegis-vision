@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ajustes del sistema de detección">
+  <title>Aegis Vision — Configuración</title>
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+
+  <div class="shell" id="shell"></div>
+
+  <div class="page-content" style="display:contents">
+
+    <div class="page-header">
+      <div>
+        <h1>Configuración</h1>
+        <p>Personaliza el comportamiento del sistema de detección.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="btnSave">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span>Guardar</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="config-sections">
+
+      <!-- Cámara y Sensor -->
+      <section class="card">
+        <h3 class="config-section-title">Cámara y Sensor</h3>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Tipo de Cámara</span>
+            <span class="config-description">USB, cámara IP (RTSP) o vídeo de prueba</span>
+          </div>
+          <div class="config-control">
+            <select class="config-select" id="camaraTipo">
+              <option value="usb">USB (índice)</option>
+              <option value="ip">IP / RTSP</option>
+              <option value="archivo">Archivo de vídeo</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Índice USB</span>
+            <span class="config-description">0 para la cámara por defecto del equipo</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="camaraIndice" min="0" max="10" value="0">
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">URL RTSP o Ruta del Vídeo</span>
+            <span class="config-description">Se usa cuando el tipo es IP o archivo</span>
+          </div>
+          <div class="config-control">
+            <input type="text" class="config-input" id="camaraUrl" placeholder="rtsp://192.168.1.50/stream">
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Resolución</span>
+            <span class="config-description">Resolución solicitada al dispositivo</span>
+          </div>
+          <div class="config-control">
+            <select class="config-select" id="camaraResolucion">
+              <option value="640x480">640 × 480</option>
+              <option value="1280x720">1280 × 720</option>
+              <option value="1920x1080">1920 × 1080</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Método de Sustracción</span>
+            <span class="config-description">abs (umbral), mog2 o knn</span>
+          </div>
+          <div class="config-control">
+            <select class="config-select" id="metodoSustraccion">
+              <option value="abs">ABS (umbral)</option>
+              <option value="mog2">MOG2</option>
+              <option value="knn">KNN</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Área Mínima del Contorno</span>
+            <span class="config-description">Tamaño mínimo (px²) para considerar un objeto</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="areaMinima" min="100" max="40000" step="100" value="2200">
+            <span class="config-unit">px²</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detección de Personas -->
+      <section class="card">
+        <h3 class="config-section-title">Detección de Personas</h3>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Sensibilidad de Detección</span>
+            <span class="config-description">Ajusta la sensibilidad del algoritmo de movimiento</span>
+          </div>
+          <div class="config-control">
+            <input type="range" class="config-slider" id="sensitivitySlider" min="5" max="80" value="28">
+            <span class="config-value" id="sensitivityValue">28</span>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Confianza Mínima</span>
+            <span class="config-description">Umbral de confianza para confirmar persona (0-100%)</span>
+          </div>
+          <div class="config-control">
+            <input type="range" class="config-slider" id="confidenceSlider" min="30" max="95" value="60">
+            <span class="config-value" id="confidenceValue">60%</span>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Frames de Confirmación</span>
+            <span class="config-description">Frames consecutivos requeridos para alertar</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="framesInput" min="1" max="10" value="5">
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Altura Mínima de Persona</span>
+            <span class="config-description">Altura mínima en píxeles para considerar persona</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="minHeightInput" min="30" max="200" value="80">
+          </div>
+        </div>
+      </section>
+
+      <!-- Zona del Pasillo -->
+      <section class="card">
+        <h3 class="config-section-title">Zona del Pasillo</h3>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Nombre de la Zona</span>
+            <span class="config-description">Aparece en los eventos y en la interfaz</span>
+          </div>
+          <div class="config-control">
+            <input type="text" class="config-input" id="zonaNombre" value="Pasillo de acceso">
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Vigilar Solo la Zona</span>
+            <span class="config-description">Recorta el análisis al rectángulo definido</span>
+          </div>
+          <div class="config-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="zonaActiva">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Origen X / Y</span>
+            <span class="config-description">Esquina superior izquierda (% de la imagen)</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="zonaX" min="0" max="90" value="0">
+            <input type="number" class="config-input" id="zonaY" min="0" max="90" value="0">
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Ancho / Alto</span>
+            <span class="config-description">Tamaño del rectángulo (% de la imagen)</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="zonaW" min="10" max="100" value="100">
+            <input type="number" class="config-input" id="zonaH" min="10" max="100" value="100">
+          </div>
+        </div>
+      </section>
+
+      <!-- Proyector -->
+      <section class="card">
+        <h3 class="config-section-title">Proyector de Imagen</h3>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Imagen de Proyección</span>
+            <span class="config-description">Archivo de imagen del dispositivo 2</span>
+          </div>
+          <div class="config-control">
+            <input type="text" class="config-input" id="projectorImage" value="imagen_proyeccion.jpg">
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Duración de Proyección</span>
+            <span class="config-description">Segundos que permanece la imagen proyectada</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="projectorDuration" min="1" max="60" value="10">
+            <span class="config-unit">seg</span>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Monitor de Salida</span>
+            <span class="config-description">Selecciona el monitor para proyección</span>
+          </div>
+          <div class="config-control">
+            <select class="config-select" id="projectorMonitor">
+              <option value="0">Monitor Principal</option>
+              <option value="1" selected>Monitor Secundario</option>
+              <option value="2">Monitor 3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Pantalla Completa</span>
+            <span class="config-description">Mostrar imagen en pantalla completa</span>
+          </div>
+          <div class="config-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="fullscreenToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alertas -->
+      <section class="card">
+        <h3 class="config-section-title">Alertas y Notificaciones</h3>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Alerta Sonora</span>
+            <span class="config-description">Reproducir sonido al detectar persona</span>
+          </div>
+          <div class="config-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="soundToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Guardar Evidencias</span>
+            <span class="config-description">Guardar imágenes automáticamente</span>
+          </div>
+          <div class="config-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="saveEvidenceToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Cooldown de Alertas</span>
+            <span class="config-description">Tiempo mínimo entre alertas</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="cooldownInput" min="5" max="300" value="30">
+            <span class="config-unit">seg</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- IA -->
+      <section class="card">
+        <h3 class="config-section-title">Entrenamiento de la IA</h3>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Estado del Modelo</span>
+            <span class="config-description" id="iaEstadoTexto">Consultando al motor…</span>
+          </div>
+          <div class="config-control">
+            <span class="config-value" id="iaPrecisionTexto">—</span>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Muestras Registradas</span>
+            <span class="config-description">Dataset guardado (persona / fondo)</span>
+          </div>
+          <div class="config-control">
+            <span class="config-value" id="iaMuestrasTexto">0 / 0</span>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Modo del Clasificador</span>
+            <span class="config-description">hog: preentrenado · modelo: propio · híbrido: combinación</span>
+          </div>
+          <div class="config-control">
+            <select class="config-select" id="modoIA">
+              <option value="hog">HOG preentrenado</option>
+              <option value="modelo">Modelo propio (SVM)</option>
+              <option value="hibrido">Híbrido (recomendado)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Registrar Solo Movimiento Humano</span>
+            <span class="config-description">Ignora objetos, sombras y falsos positivos</span>
+          </div>
+          <div class="config-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="soloPersonasToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Captura Automática de Personas</span>
+            <span class="config-description">Añade muestras al dataset mientras el sistema vigila</span>
+          </div>
+          <div class="config-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="iaAutoPersonaToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Tope de Muestras por Clase</span>
+            <span class="config-description">Límite de imágenes guardadas para cada etiqueta</span>
+          </div>
+          <div class="config-control">
+            <input type="number" class="config-input" id="iaMaxMuestras" min="50" max="5000" step="50" value="500">
+          </div>
+        </div>
+
+        <div class="config-item">
+          <div class="config-info">
+            <span class="config-label">Acciones del Dataset</span>
+            <span class="config-description">Captura muestras manualmente o entrena el modelo propio</span>
+          </div>
+          <div class="config-control ia-acciones">
+            <button class="btn btn-ghost" id="btnMuestraPersona" type="button">Capturar persona</button>
+            <button class="btn btn-ghost" id="btnMuestraFondo" type="button">Capturar fondo</button>
+            <button class="btn btn-primary" id="btnEntrenar" type="button">Entrenar modelo</button>
+            <button class="btn btn-ghost" id="btnVaciarMuestras" type="button">Vaciar dataset</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="shell.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="configuracion.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# --- Motor de visión (OpenCV 5 elimina cv2.HOGDescriptor y cv2.ml) ---
+opencv-python>=4.12,<5
+numpy>=1.24
+
+# --- Configuración validada y settings ---
+pydantic>=2.8
+pydantic-settings>=2.3
+
+# --- Base de datos dual (SQLite + PostgreSQL/Neon) ---
+psycopg[binary,pool]>=3.1
+
+# --- Servidor local de la interfaz web (API REST + stream MJPEG) ---
+flask>=3.0
+
+# --- Logging estructurado ---
+structlog>=24.1
+
+# --- Suite de pruebas (py -m pytest) ---
+# pytest>=8.2: se usa importorskip(..., exc_type=ImportError) para omitir
+# los módulos que dependen de OpenCV cuando cv2 no puede cargarse.
+pytest>=8.2

@@ -1,0 +1,57 @@
+{
+  "camara": {
+    "tipo": "usb",
+    "indice": 0,
+    "url": "",
+    "ancho": 640,
+    "alto": 480
+  },
+  "deteccion": {
+    "metodo_sustraccion": "mog2",
+    "sensibilidad": 80,
+    "area_minima": 2200,
+    "var_threshold": 50,
+    "dist_threshold": 400,
+    "frames_confirmacion": 3,
+    "umbral_confianza": 0.6,
+    "modo_ia": "hibrido",
+    "solo_personas": true,
+    "alto_minimo_persona": 80,
+    "aspecto_min": 0.15,
+    "aspecto_max": 0.9,
+    "cooldown_evento": 10,
+    "cooldown_movimiento": 30
+  },
+  "zona": {
+    "activa": false,
+    "nombre": "Pasillo de acceso",
+    "x": 0.0,
+    "y": 0.0,
+    "w": 1.0,
+    "h": 1.0
+  },
+  "alertas": {
+    "sonido": true,
+    "evidencia": true,
+    "proyector": true
+  },
+  "proyector": {
+    "imagen": "imagen_proyeccion.jpg",
+    "duracion": 10,
+    "monitor": 1,
+    "pantalla_completa": true
+  },
+  "ia": {
+    "auto_persona": true,
+    "auto_fondo": false,
+    "max_muestras": 500,
+    "cooldown_muestra": 8
+  },
+  "servidor": {
+    "host": "127.0.0.1",
+    "puerto": 5000
+  },
+  "vista": {
+    "modo": 0
+  }
+}

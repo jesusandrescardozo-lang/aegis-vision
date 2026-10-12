@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Métricas y estadísticas del sistema">
+  <title>Aegis Vision — Analíticas</title>
+  <link rel="stylesheet" href="components.css">
+</head>
+<body>
+
+  <div class="shell" id="shell"></div>
+
+  <div class="page-content" style="display:contents">
+
+    <div class="page-header">
+      <div>
+        <h1>Analíticas</h1>
+        <p>Métricas y estadísticas de rendimiento en tiempo real.</p>
+      </div>
+    </div>
+
+    <div class="analytics-summary">
+      <div class="card summary-card">
+        <span class="summary-label">Total de Eventos</span>
+        <span class="summary-value" id="totalEvents">0</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Personas Detectadas</span>
+        <span class="summary-value" id="totalPersons">0</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Tiempo Activo</span>
+        <span class="summary-value" id="activeTime">00:00:00</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Promedio por Hora</span>
+        <span class="summary-value" id="avgPerHour">0.0</span>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Actividad por Hora</span>
+        <span class="chart-subtitle">Últimas 24 horas</span>
+      </div>
+      <div class="chart-body"><canvas id="activityChart"></canvas></div>
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-header">
+        <span class="chart-title">Distribución de Detecciones</span>
+        <span class="chart-subtitle">Por tipo de evento</span>
+      </div>
+      <div class="chart-body"><canvas id="distributionChart"></canvas></div>
+    </div>
+
+  </div>
+
+  <script src="api.js"></script>
+  <script src="shell.js"></script>
+  <script src="sidebar.js"></script>
+  <script src="analiticas.js"></script>
+</body>
+</html>

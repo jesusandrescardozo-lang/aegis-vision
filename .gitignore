@@ -1,0 +1,33 @@
+# =============================================================================
+# AEGIS VISION — .gitignore
+# =============================================================================
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Entornos virtuales ---------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Secretos y entorno local ---------------------------------------------
+.env
+.env.*
+
+# --- Datos en tiempo real del sistema (NO se publican) --------------------
+# Incluye fotos y muestras capturadas por la cámara (datos personales),
+# el historial de eventos, el modelo entrenado y los temporales SQLite.
+# Solo se versiona datos/config.json, que no contiene secretos.
+datos/*
+!datos/config.json
+
+# --- Sistema y editores ---------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+.idea/
+.vscode/

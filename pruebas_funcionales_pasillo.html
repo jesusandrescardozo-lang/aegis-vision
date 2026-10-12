@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pruebas Funcionales — Pasillo de Acceso</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a12;
+    background-image: radial-gradient(circle at 20% 0%, rgba(147,46,255,.18), transparent 45%),
+                      radial-gradient(circle at 90% 100%, rgba(255,46,170,.14), transparent 50%);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e8e8f2;
+    padding: 34px 38px 40px;
+    width: 1400px;
+  }
+  header { text-align: center; margin-bottom: 22px; }
+  h1 {
+    font-size: 30px; letter-spacing: 2px; text-transform: uppercase;
+    background: linear-gradient(90deg, #ff2faa, #932eff, #00e5ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 26px rgba(147,46,255,.55);
+  }
+  .sub { margin-top: 7px; font-size: 13.5px; color: #9a9ab5; letter-spacing: .6px; }
+  .sub b { color: #d7b6ff; }
+  .meta {
+    display: flex; justify-content: center; gap: 26px; margin-top: 14px;
+    font-size: 12px; color: #8f8fb0;
+  }
+  .meta span { border: 1px solid rgba(147,46,255,.45); border-radius: 20px; padding: 4px 14px;
+    background: rgba(147,46,255,.08); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+  thead th {
+    background: linear-gradient(180deg, #1d1230, #140b24);
+    color: #ffbde8; text-transform: uppercase; font-size: 11.2px; letter-spacing: .8px;
+    padding: 11px 9px; border: 1px solid #3b2460; text-align: left;
+    box-shadow: 0 0 14px rgba(147,46,255,.28) inset;
+  }
+  tbody td { padding: 9px 9px; border: 1px solid #2a2145; vertical-align: top; line-height: 1.45; }
+  tbody tr:nth-child(odd) { background: rgba(255,255,255,.028); }
+  tbody tr:hover { background: rgba(147,46,255,.12); }
+  td.id { font-weight: 700; color: #00e5ff; text-align: center; white-space: nowrap; font-size: 12px; }
+  td.nombre { font-weight: 600; color: #ffd6f4; min-width: 165px; }
+  td.pasos { min-width: 320px; color: #cfcfe4; }
+  td.pasos ol { padding-left: 17px; }
+  td.pasos li { margin-bottom: 2px; }
+  td.esperado { min-width: 235px; color: #b9f5d8; }
+  td.pre { min-width: 150px; color: #b9b9d6; }
+  .cat {
+    background: linear-gradient(90deg, #17102b, #1d1134);
+    color: #c9a6ff; font-weight: 700; text-transform: uppercase; font-size: 11px;
+    letter-spacing: 1px; padding: 8px 12px !important;
+    border-left: 4px solid #932eff !important;
+  }
+  footer { margin-top: 20px; font-size: 11.5px; color: #7d7d9e; text-align: center; line-height: 1.7; }
+  footer b { color: #c9a6ff; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>👁️ Aegis Vision — Pruebas Funcionales del Prototipo</h1>
+  <div class="sub">Escenario: <b>Pasillo de acceso</b> · Prototipo: <b>detector_movimiento.py</b> / <b>detector_personas.py</b> (OpenCV)</div>
+  <div class="meta">
+    <span>📋 Solo casos de prueba</span>
+    <span>🎥 Cámara web 640×480</span>
+    <span>⚙️ Sensibilidad 28 · Área mín. 2 200 px² · Confianza HOG 0.60</span>
+  </div>
+</header>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:52px">ID</th>
+      <th style="width:170px">Caso de prueba</th>
+      <th style="width:160px">Precondiciones</th>
+      <th style="width:330px">Pasos de ejecución</th>
+      <th style="width:250px">Resultado esperado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="cat" colspan="5">1 · Calibración y puesta en marcha</td></tr>
+
+    <tr>
+      <td class="id">PF-01</td>
+      <td class="nombre">Calibración inicial del fondo</td>
+      <td class="pre">Pasillo vacío, iluminación estable, cámara fija apuntando por el pasillo.</td>
+      <td class="pasos"><ol>
+        <li>Ejecutar <code>python detector_movimiento.py</code>.</li>
+        <li>Dejar el pasillo sin personas 5 s.</li>
+        <li>Observar la consola y la ventana de video.</li>
+      </ol></td>
+      <td class="esperado">Se imprime “Fondo base establecido correctamente”; no aparecen cajas ni alertas; el modo Máscara Binaria queda negro.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-02</td>
+      <td class="nombre">Recalibración manual con tecla <code>r</code></td>
+      <td class="pre">Sistema corriendo y calibrado. Un objeto estático (mochila) dejado en el pasillo.</td>
+      <td class="pasos"><ol>
+        <li>Colocar la mochila en el suelo del pasillo.</li>
+        <li>Presionar <code>r</code> con el pasillo quieto.</li>
+        <li>Observar 10 s sin mover la mochila.</li>
+      </ol></td>
+      <td class="esperado">El fondo se recalibra; la mochila deja de generar contornos y no se disparan alertas.</td>
+    </tr>
+
+    <tr><td class="cat" colspan="5">2 · Detección de movimiento en el pasillo</td></tr>
+
+    <tr>
+      <td class="id">PF-03</td>
+      <td class="nombre">Persona caminando hacia la cámara</td>
+      <td class="pre">Fondo calibrado, sensibilidad 28, área mín. 2 200 px².</td>
+      <td class="pasos"><ol>
+        <li>Ingresar al pasillo por la puerta lejana.</li>
+        <li>Caminar de forma normal hasta la cámara.</li>
+        <li>Salir del encuadre.</li>
+      </ol></td>
+      <td class="esperado">Caja magenta sigue a la persona durante todo el recorrido; alerta al iniciar el movimiento; evidencia JPG guardada en <code>capturas/</code>.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-04</td>
+      <td class="nombre">Travesía lateral del pasillo</td>
+      <td class="pre">Fondo calibrado.</td>
+      <td class="pasos"><ol>
+        <li>Cruzar el pasillo de pared a pared.</li>
+        <li>Repetir el cruce 3 veces con pausa de 5 s entre ellos.</li>
+      </ol></td>
+      <td class="esperado">Cada cruce genera exactamente 1 evento de alerta (sin duplicados por frames consecutivos); se dibuja 1 caja por persona.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-05</td>
+      <td class="nombre">Detección a distancia (fondo del pasillo)</td>
+      <td class="pre">Fondo calibrado, área mínima en 2 200 px².</td>
+      <td class="pasos"><ol>
+        <li>Una persona aparece al fondo, lejos de la cámara.</li>
+        <li>Caminar lentamente hacia el centro del pasillo.</li>
+      </ol></td>
+      <td class="esperado">Al superar el área mínima el objetivo se detecta y se marca; si es <code>detector_personas.py</code>, se confirma con HOG antes de alertar.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-06</td>
+      <td class="nombre">Varios sujetos simultáneos</td>
+      <td class="pre">Fondo calibrado.</td>
+      <td class="pasos"><ol>
+        <li>3 personas ingresan juntas al pasillo.</li>
+        <li>Caminan en paralelo hasta la cámara.</li>
+      </ol></td>
+      <td class="esperado">Se generan hasta 3 cajas independientes; la consola reporta “Movimiento detectado (3 objetivo/s)”; una sola alerta por inicio de escena.</td>
+    </tr>
+
+    <tr><td class="cat" colspan="5">3 · Umbral de área mínima y sensibilidad</td></tr>
+
+    <tr>
+      <td class="id">PF-07</td>
+      <td class="nombre">Filtrado de ruido pequeño (área mínima)</td>
+      <td class="pre">Sistema calibrado, trackbar “Area Min (x100)” en 22.</td>
+      <td class="pasos"><ol>
+        <li>Dejar correr el sistema 60 s sin nadie.</li>
+        <li>Agitar una hoja pequeña / pasar la mano lejana al borde del encuadre.</li>
+        <li>Bajar el trackbar a 5 y subirlo a 100.</li>
+      </ol></td>
+      <td class="esperado">Con área mínima activa no hay falsos positivos por ruido; al subir el umbral desaparecen detecciones pequeñas, al bajar aparecen (ajuste en tiempo real).</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-08</td>
+      <td class="nombre">Ajuste de sensibilidad en tiempo real</td>
+      <td class="pre">Sistema calibrado y en reposo.</td>
+      <td class="pasos"><ol>
+        <li>Mover trackbar “Sensibilidad” a 5 (máx. sensibilidad).</li>
+        <li>Observar la máscara binaria 15 s.</li>
+        <li>Volver a 28 y subir a 80.</li>
+      </ol></td>
+      <td class="esperado">A 5 la máscara se vuelve muy sensible (aparece ruido); a 80 solo el movimiento fuerte genera contorno; el valor mínimo aplicado es 5 (protección <code>max(5,…)</code>).</td>
+    </tr>
+
+    <tr><td class="cat" colspan="5">4 · Robustez ante condiciones del pasillo</td></tr>
+
+    <tr>
+      <td class="id">PF-09</td>
+      <td class="nombre">Cambio brusco de iluminación</td>
+      <td class="pre">Fondo calibrado con luz encendida.</td>
+      <td class="pasos"><ol>
+        <li>Apagar y encender la luz del pasillo con el sistema corriendo.</li>
+        <li>Presionar <code>r</code> para recalibrar.</li>
+        <li>Repetir el cambio con la luz ya calibrada.</li>
+      </ol></td>
+      <td class="esperado">El cambio de luz puede generar 1 alerta inicial; tras recalibrar con <code>r</code> el sistema vuelve a silencio; no se generan alertas en bucle.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-10</td>
+      <td class="nombre">Sombras y reflejos en el suelo</td>
+      <td class="pre">Fondo calibrado, sensibilidad 28.</td>
+      <td class="pasos"><ol>
+        <li>Una persona se queda quieta junto a la pared (sombra proyectada).</li>
+        <li>Observar 30 s sin movimiento real.</li>
+      </ol></td>
+      <td class="esperado">La sombra no sostiene contornos; en <code>detector_personas.py</code> la auto-calibración absorbe el cambio estático y <code>hay_movimiento</code> vuelve a falso.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-11</td>
+      <td class="nombre">Movimiento no-persona (objeto arrastrado)</td>
+      <td class="pre">Sistema en <code>detector_personas.py</code>, fondo calibrado.</td>
+      <td class="pasos"><ol>
+        <li>Arrastrar una caja por el pasillo sin personas visibles.</li>
+        <li>Observar cajas amarillas vs magentas y la consola.</li>
+      </ol></td>
+      <td class="esperado">Se marca como movimiento no confirmado (amarillo), pero sin alerta de PERSONA; el HOG descarta el objeto.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-12</td>
+      <td class="nombre">Confirmación en 3 frames (parpadeos)</td>
+      <td class="pre"><code>detector_personas.py</code> corriendo, <code>FRAMES_CONFIRMACION = 3</code>.</td>
+      <td class="pasos"><ol>
+        <li>Asomar la cabeza 1–2 frames y retirarse de inmediato.</li>
+        <li>Luego entrar y permanecer 2 s.</li>
+      </ol></td>
+      <td class="esperado">El parpadeo no dispara alerta; la permanencia ≥ 3 frames sí confirma y alerta una única vez.</td>
+    </tr>
+
+    <tr><td class="cat" colspan="5">5 · Modos de visualización y salida en el pasillo</td></tr>
+
+    <tr>
+      <td class="id">PF-13</td>
+      <td class="nombre">Cambio de modos (<code>m</code>) durante la detección</td>
+      <td class="pre">Persona caminando por el pasillo.</td>
+      <td class="pasos"><ol>
+        <li>Presionar <code>m</code> con la persona en movimiento.</li>
+        <li>Recorrer los 3 modos: RGB + Tracker, Máscara Binaria, AI Night Scan.</li>
+      </ol></td>
+      <td class="esperado">Las 3 vistas muestran la misma detección; el tracker mantiene la caja; no se pierden frames ni se cae el programa.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-14</td>
+      <td class="nombre">Evidencia y alerta sonora</td>
+      <td class="pre">Sonido activo (<code>c</code>), cooldown en 0, carpeta <code>capturas/</code> creada.</td>
+      <td class="pasos"><ol>
+        <li>Ingresar al pasillo para disparar la alerta.</li>
+        <li>Verificar sonido, archivo JPG y consola.</li>
+        <li>Repetir el ingreso en menos de 30 s.</li>
+      </ol></td>
+      <td class="esperado">Suena la alerta, se guarda <code>capturas/evidencia_*.jpg</code> con hora; la segunda pasada no guarda foto (cooldown de 30 s) pero sí alerta.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-15</td>
+      <td class="nombre">Proyección en pantalla secundaria</td>
+      <td class="pre">Segundo monitor conectado, imagen <code>imagen_proyeccion.jpg</code> presente.</td>
+      <td class="pasos"><ol>
+        <li>Caminar por el pasillo con el proyector conectado.</li>
+        <li>Observar el monitor secundario.</li>
+        <li>Presionar <code>p</code> para prueba manual.</li>
+      </ol></td>
+      <td class="esperado">La imagen se proyecta al detectar movimiento y permanece 10 s; con <code>q</code>/<code>ESC</code> se cancela; sin proyector no se rompe el programa.</td>
+    </tr>
+
+    <tr>
+      <td class="id">PF-16</td>
+      <td class="nombre">Rendimiento y salida limpia</td>
+      <td class="pre">Sistema corriendo 5 min en el pasillo.</td>
+      <td class="pasos"><ol>
+        <li>Leer FPS y latencia en pantalla durante 5 min.</li>
+        <li>Realizar 2 detecciones durante la medición.</li>
+        <li>Presionar <code>q</code> para salir.</li>
+      </ol></td>
+      <td class="esperado">FPS estables sin caídas bruscas, latencia baja; la ventana cierra sin errores y la cámara queda liberada.</td>
+    </tr>
+  </tbody>
+</table>
+
+<footer>
+  <b>Entorno de prueba:</b> pasillo de acceso · cámara 640×480 · Python + OpenCV · parámetros por defecto: sensibilidad 28, área mínima 2 200 px², confianza HOG 0.60, confirmación 3 frames.<br>
+  <b>Criterio general de aceptación:</b> el caso aprueba si el comportamiento observado coincide con el resultado esperado sin errores de ejecución.
+</footer>
+
+</body>
+</html>
